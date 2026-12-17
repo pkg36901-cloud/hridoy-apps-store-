@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRIDOY APPS STORE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050711;color:white;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#0c1020;border-bottom:1px solid #252d48}
+.logo{font-size:27px;font-weight:bold;color:#18dfff}
+.logo span{color:#b52cff}
+.tag{text-align:center;color:#aaa;font-size:12px;margin-top:6px}
+.search{display:flex;margin:20px 15px;background:#171d2d;border:1px solid #343d56;border-radius:30px;padding:13px}
+.search input{background:none;border:0;outline:none;color:white;width:100%;font-size:15px}
+nav{display:flex;gap:10px;overflow-x:auto;padding:5px 15px 18px}
+nav button{white-space:nowrap;background:#171d2d;color:white;border:1px solid #303b55;padding:12px 18px;border-radius:22px}
+nav button.active{background:linear-gradient(100deg,#a900ff,#087dff);border:0}
+.banner{margin:8px 15px 22px;padding:28px 20px;border-radius:20px;background:linear-gradient(120deg,#16004c,#073b83,#080d22);border:1px solid #632bdb}
+.banner h1{font-size:29px;line-height:1.2}
+.banner h1 span{color:#16dcff}
+.banner p{color:#d3d7ee;margin-top:12px}
+.section{padding:10px 15px 20px}
+.heading{font-size:21px;margin-bottom:16px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#111827;border:1px solid #273249;border-radius:17px;padding:16px 10px;text-align:center;min-width:0}
+.appicon{width:66px;height:66px;border-radius:17px;margin:auto auto 12px;display:grid;place-items:center;font-size:34px;background:#202c48}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{font-size:12px;color:#aeb8ce;min-height:15px}
+.download{display:block;margin-top:14px;padding:10px 5px;border-radius:22px;background:linear-gradient(100deg,#b000ff,#087dff);color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.empty{color:#aaa;text-align:center;padding:25px;grid-column:1/-1}
+footer{padding:25px;text-align:center;color:#8590a8;font-size:12px;border-top:1px solid #222b40;margin-top:20px}
+.bottom{position:sticky;bottom:0;background:#0d1220;border-top:1px solid #30374b;display:flex;justify-content:space-around;padding:13px 4px}
+.bottom a{color:#c4cbe0;text-decoration:none;font-size:12px;text-align:center}
+.bottom span{display:block;font-size:20px;margin-bottom:4px}
+@media(min-width:650px){.apps{grid-template-columns:repeat(4,1fr)}main{max-width:1000px;margin:auto}.banner{padding:45px}.banner h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">HRIDOY <span>APPS STORE</span></div>
+ <div class="tag">DOWNLOAD • ENJOY • BE HAPPY</div>
+</header>
+
+<div class="search">
+ <span>🔍</span>
+ <input id="search" type="search" placeholder="Search apps & games..." oninput="filterApps()">
+</div>
+
+<nav>
+ <button class="active" onclick="showCategory('All',this)">🏠 For You</button>
+ <button onclick="showCategory('Apps',this)">📱 Apps</button>
+ <button onclick="showCategory('Games',this)">🎮 Games</button>
+ <button onclick="showCategory('Tools',this)">🛠 Tools</button>
+ <button onclick="showCategory('My Apps',this)">⭐ My Apps</button>
+</nav>
+
+<main>
+<section class="banner">
+ <h1>HRIDOY<br><span>APPS STORE</span></h1>
+ <p>Your Ultimate App Store<br>Find Your Favourite Apps & Games</p>
+</section>
+
+<section class="section">
+ <h2 class="heading">🔥 Popular Apps</h2>
+ <div class="apps" id="appList">
+
+ <div class="card" data-name="WhatsApp" data-category="Apps">
+ <div class="appicon">🟢</div>
+ <h3>WhatsApp</h3><p>Communication</p>
+ <a class="download" href="https://play.google.com/store/search?q=WhatsApp&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Facebook" data-category="Apps">
+ <div class="appicon">🔵</div>
+ <h3>Facebook</h3><p>Social Media</p>
+ <a class="download" href="https://play.google.com/store/search?q=Facebook&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Messenger" data-category="Apps">
+ <div class="appicon">💬</div>
+ <h3>Messenger</h3><p>Communication</p>
+ <a class="download" href="https://play.google.com/store/search?q=Messenger&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Instagram" data-category="Apps">
+ <div class="appicon">📸</div>
+ <h3>Instagram</h3><p>Social Media</p>
+ <a class="download" href="https://play.google.com/store/search?q=Instagram&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="YouTube" data-category="Apps">
+ <div class="appicon">▶️</div>
+ <h3>YouTube</h3><p>Video Player</p>
+ <a class="download" href="https://play.google.com/store/search?q=YouTube&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="TikTok" data-category="Apps">
+ <div class="appicon">🎵</div>
+ <h3>TikTok</h3><p>Entertainment</p>
+ <a class="download" href="https://play.google.com/store/search?q=TikTok&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Telegram" data-category="Apps">
+ <div class="appicon">✈️</div>
+ <h3>Telegram</h3><p>Communication</p>
+ <a class="download" href="https://play.google.com/store/search?q=Telegram&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Free Fire" data-category="Games">
+ <div class="appicon">🎮</div>
+ <h3>Free Fire</h3><p>Action Game</p>
+ <a class="download" href="https://play.google.com/store/search?q=Free%20Fire&c=games" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ </div>
+ <p id="noResult" class="empty" style="display:none">No apps found!</p>
+</section>
+
+<section class="section" id="myApps">
+ <h2 class="heading">⭐ My Apps</h2>
+ <div class="card">
+ <div class="appicon">📦</div>
+ <h3>My Own Applications</h3>
+ <p>My created apps will appear here.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p>© 2026 HRIDOY APPS STORE</p>
+ <p style="margin-top:7px">Made with ❤️ by HRIDOY</p>
+ <p style="margin-top:7px">Third-party apps belong to their respective developers.</p>
+</footer>
+
+<div class="bottom">
+ <a href="#"><span>🏠</span>Home</a>
+ <a href="#appList"><span>▦</span>Apps</a>
+ <a href="#appList" onclick="showCategory('Games',null)"><span>🎮</span>Games</a>
+ <a href="#myApps"><span>⭐</span>My Apps</a>
+</div>
+
+<script>
+let currentCategory='All';
+
+function filterApps(){
+ const q=document.getElementById('search').value.toLowerCase();
+ let count=0;
+ document.querySelectorAll('#appList .card').forEach(card=>{
+  const name=card.dataset.name.toLowerCase();
+  const category=card.dataset.category;
+  const match=name.includes(q) &&
+  (currentCategory==='All'||currentCategory==='My Apps'||category===currentCategory);
+  card.style.display=match?'block':'none';
+  if(match)count++;
+ });
+ document.getElementById('noResult').style.display=count?'none':'block';
+}
+
+function showCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ filterApps();
+ if(category==='My Apps')document.getElementById('myApps').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRIDOY APPS STORE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050711;color:white;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#0c1020;border-bottom:1px solid #252d48}
+.logo{font-size:27px;font-weight:bold;color:#18dfff}
+.logo span{color:#b52cff}
+.tag{text-align:center;color:#aaa;font-size:12px;margin-top:6px}
+.search{display:flex;margin:20px 15px;background:#171d2d;border:1px solid #343d56;border-radius:30px;padding:13px}
+.search input{background:none;border:0;outline:none;color:white;width:100%;font-size:15px}
+nav{display:flex;gap:10px;overflow-x:auto;padding:5px 15px 18px}
+nav button{white-space:nowrap;background:#171d2d;color:white;border:1px solid #303b55;padding:12px 18px;border-radius:22px}
+nav button.active{background:linear-gradient(100deg,#a900ff,#087dff);border:0}
+.banner{margin:8px 15px 22px;padding:28px 20px;border-radius:20px;background:linear-gradient(120deg,#16004c,#073b83,#080d22);border:1px solid #632bdb}
+.banner h1{font-size:29px;line-height:1.2}
+.banner h1 span{color:#16dcff}
+.banner p{color:#d3d7ee;margin-top:12px}
+.section{padding:10px 15px 20px}
+.heading{font-size:21px;margin-bottom:16px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#111827;border:1px solid #273249;border-radius:17px;padding:16px 10px;text-align:center;min-width:0}
+.appicon{width:66px;height:66px;border-radius:17px;margin:auto auto 12px;display:grid;place-items:center;font-size:34px;background:#202c48}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{font-size:12px;color:#aeb8ce;min-height:15px}
+.download{display:block;margin-top:14px;padding:10px 5px;border-radius:22px;background:linear-gradient(100deg,#b000ff,#087dff);color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.empty{color:#aaa;text-align:center;padding:25px;grid-column:1/-1}
+footer{padding:25px;text-align:center;color:#8590a8;font-size:12px;border-top:1px solid #222b40;margin-top:20px}
+.bottom{position:sticky;bottom:0;background:#0d1220;border-top:1px solid #30374b;display:flex;justify-content:space-around;padding:13px 4px}
+.bottom a{color:#c4cbe0;text-decoration:none;font-size:12px;text-align:center}
+.bottom span{display:block;font-size:20px;margin-bottom:4px}
+@media(min-width:650px){.apps{grid-template-columns:repeat(4,1fr)}main{max-width:1000px;margin:auto}.banner{padding:45px}.banner h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">HRIDOY <span>APPS STORE</span></div>
+ <div class="tag">DOWNLOAD • ENJOY • BE HAPPY</div>
+</header>
+
+<div class="search">
+ <span>🔍</span>
+ <input id="search" type="search" placeholder="Search apps & games..." oninput="filterApps()">
+</div>
+
+<nav>
+ <button class="active" onclick="showCategory('All',this)">🏠 For You</button>
+ <button onclick="showCategory('Apps',this)">📱 Apps</button>
+ <button onclick="showCategory('Games',this)">🎮 Games</button>
+ <button onclick="showCategory('Tools',this)">🛠 Tools</button>
+ <button onclick="showCategory('My Apps',this)">⭐ My Apps</button>
+</nav>
+
+<main>
+<section class="banner">
+ <h1>HRIDOY<br><span>APPS STORE</span></h1>
+ <p>Your Ultimate App Store<br>Find Your Favourite Apps & Games</p>
+</section>
+
+<section class="section">
+ <h2 class="heading">🔥 Popular Apps</h2>
+ <div class="apps" id="appList">
+
+ <div class="card" data-name="WhatsApp" data-category="Apps">
+ <div class="appicon">🟢</div>
+ <h3>WhatsApp</h3><p>Communication</p>
+ <a class="download" href="https://play.google.com/store/search?q=WhatsApp&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Facebook" data-category="Apps">
+ <div class="appicon">🔵</div>
+ <h3>Facebook</h3><p>Social Media</p>
+ <a class="download" href="https://play.google.com/store/search?q=Facebook&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Messenger" data-category="Apps">
+ <div class="appicon">💬</div>
+ <h3>Messenger</h3><p>Communication</p>
+ <a class="download" href="https://play.google.com/store/search?q=Messenger&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Instagram" data-category="Apps">
+ <div class="appicon">📸</div>
+ <h3>Instagram</h3><p>Social Media</p>
+ <a class="download" href="https://play.google.com/store/search?q=Instagram&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="YouTube" data-category="Apps">
+ <div class="appicon">▶️</div>
+ <h3>YouTube</h3><p>Video Player</p>
+ <a class="download" href="https://play.google.com/store/search?q=YouTube&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="TikTok" data-category="Apps">
+ <div class="appicon">🎵</div>
+ <h3>TikTok</h3><p>Entertainment</p>
+ <a class="download" href="https://play.google.com/store/search?q=TikTok&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Telegram" data-category="Apps">
+ <div class="appicon">✈️</div>
+ <h3>Telegram</h3><p>Communication</p>
+ <a class="download" href="https://play.google.com/store/search?q=Telegram&c=apps" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ <div class="card" data-name="Free Fire" data-category="Games">
+ <div class="appicon">🎮</div>
+ <h3>Free Fire</h3><p>Action Game</p>
+ <a class="download" href="https://play.google.com/store/search?q=Free%20Fire&c=games" target="_blank" rel="noopener">↓ Install</a>
+ </div>
+
+ </div>
+ <p id="noResult" class="empty" style="display:none">No apps found!</p>
+</section>
+
+<section class="section" id="myApps">
+ <h2 class="heading">⭐ My Apps</h2>
+ <div class="card">
+ <div class="appicon">📦</div>
+ <h3>My Own Applications</h3>
+ <p>My created apps will appear here.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p>© 2026 HRIDOY APPS STORE</p>
+ <p style="margin-top:7px">Made with ❤️ by HRIDOY</p>
+ <p style="margin-top:7px">Third-party apps belong to their respective developers.</p>
+</footer>
+
+<div class="bottom">
+ <a href="#"><span>🏠</span>Home</a>
+ <a href="#appList"><span>▦</span>Apps</a>
+ <a href="#appList" onclick="showCategory('Games',null)"><span>🎮</span>Games</a>
+ <a href="#myApps"><span>⭐</span>My Apps</a>
+</div>
+
+<script>
+let currentCategory='All';
+
+function filterApps(){
+ const q=document.getElementById('search').value.toLowerCase();
+ let count=0;
+ document.querySelectorAll('#appList .card').forEach(card=>{
+  const name=card.dataset.name.toLowerCase();
+  const category=card.dataset.category;
+  const match=name.includes(q) &&
+  (currentCategory==='All'||currentCategory==='My Apps'||category===currentCategory);
+  card.style.display=match?'block':'none';
+  if(match)count++;
+ });
+ document.getElementById('noResult').style.display=count?'none':'block';
+}
+
+function showCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ filterApps();
+ if(category==='My Apps')document.getElementById('myApps').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
